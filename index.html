@@ -1,194 +1,175 @@
- <!DOCTYPE html>
+ <!DOCTYPE html>  
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مصمم الوصفة الطبية</title>
- <meta property="og:image" content="https://smwknjyb5-glitch.github.io/wasfa/wasfa.png">
+<title>وصفة طبية - Ordonnance</title>
+  <meta property="og:image" content="https://smwknjyb5-glitch.github.io/wasfa/wasfa.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="صورة تطبيق  الوصفة">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="وصفة طبية قابلة للتعبئة والطباعة">
+<meta property="og:description" content="نموذج Ordonnance بمقاس A5 أو A4 مع ترقيم حسب التاريخ">
+<meta property="og:url" content="https://USERNAME.github.io/REPO/ordonnance.html">
+<meta property="og:image" content="https://USERNAME.github.io/REPO/ordonnance-facebook.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <style>
-:root{--c:#0d5c63;--paper:#fff}
-*{box-sizing:border-box;margin:0}
-body{background:#dfe7e6;color:#17282a;font-family:Tahoma,Arial,sans-serif;padding:12px}
-.panel{max-width:600px;margin:0 auto 14px;background:#fff;border-radius:10px;padding:12px}
-.panel h1{font-size:1.15rem;margin-bottom:10px;color:var(--c)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-label{font-size:.8rem;display:block}
-input,textarea{width:100%;padding:7px;border:1px solid #bccac9;border-radius:6px;font:inherit;unicode-bidi:plaintext}
-.med{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-inline-start:4px solid var(--c);padding-inline-start:8px;margin-top:10px}
-button{font:inherit;padding:9px 14px;border:0;border-radius:6px;background:var(--c);color:#fff;cursor:pointer}
-button.alt{background:#e4eeed;color:#17282a}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-input[type=color]{width:46px;height:38px;padding:2px}
-.sheet{direction:ltr;max-width:600px;min-height:840px;margin:auto;background:var(--paper);padding:28px 30px;display:flex;flex-direction:column;border-top:10px solid var(--c);font-family:Georgia,"Times New Roman",serif}
-header{text-align:center;border:1.5px solid var(--c);padding:10px}
-header b{display:block;font-size:1.05rem}
-header span{font-size:.82rem}
-h2{text-align:center;letter-spacing:.2em;color:var(--c);margin:14px 0;border-bottom:3px double var(--c);padding-bottom:6px}
-.info{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;line-height:1.8}
-#qr{width:88px;height:88px;flex:none}
-#qr svg{width:100%;height:100%}
-ol{margin:28px 0;padding-left:22px;flex:1}
-li{margin-bottom:22px;font-size:1.02rem}
-li .top{display:flex;justify-content:space-between;gap:10px}
-li p{font-style:italic;font-size:.92rem;margin-top:4px}
-.sign{align-self:flex-end;width:230px;text-align:center;border-top:1px dashed var(--c);padding-top:6px;height:110px}
-bdi{unicode-bidi:plaintext}
+:root{--desk:#dfe6e8;--ink:#111;--pen:#1c3f7a;--bar:#173f4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:"Times New Roman",Tahoma,serif}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;background:var(--bar);font-family:Tahoma,sans-serif}
+.tools button,.tools select{font:inherit;padding:8px 14px;border:0;border-radius:4px;background:#fff;color:var(--bar);cursor:pointer}
+.sheet{direction:ltr;background:#fff;width:210mm;max-width:calc(100% - 16px);min-height:296mm;margin:14px auto;padding:12mm 14mm;display:flex;flex-direction:column}
+input{font:inherit;color:inherit;border:0;background:transparent;border-bottom:1px dotted #999;min-width:0;width:100%;padding:1px 2px}
+input:focus{outline:2px solid #4a90a4}
+.head{border:1px solid #000;padding:6px 10px;text-align:center;font-weight:bold}
+.head input{text-align:center;font-weight:bold}
+.two{display:flex;gap:16px}
+.head .two input:first-child{text-align:left}
+h1{border:1px solid #000;text-align:center;font-size:1.5rem;margin:12px 0;padding:5px;letter-spacing:2px}
+.info{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.info>div{flex:1 1 220px}
+label{display:flex;gap:6px;align-items:baseline;white-space:nowrap;margin:3px 0}
+.meds{flex:1;margin-top:28px;color:var(--pen);font-size:1.25rem}
+.med{display:grid;grid-template-columns:28px 1fr 110px 26px;gap:4px 8px;margin-bottom:22px;align-items:baseline}
+.med .name{font-weight:bold}
+.med .pos{grid-column:2/3;padding-left:30px}
+.del{border:0;background:none;color:#b00;font-size:1.2rem;cursor:pointer}
+.sign{display:flex;justify-content:space-between;gap:20px;min-height:45mm;align-items:flex-start}
+.sign>div{width:45%}
+body.a5 .sheet{width:148mm;min-height:208mm;padding:7mm 8mm;font-size:12px}
+body.a5 .meds{font-size:15px;margin-top:18px}
+body.a5 h1{font-size:18px;margin:8px 0}
+body.a5 .sign{min-height:32mm}
+body.a5 .med{grid-template-columns:22px 1fr 70px 22px;margin-bottom:16px}
+footer{border-top:1px solid #000;text-align:center;padding-top:4px;font-size:.9rem}
+input::placeholder{color:#aaa;font-weight:normal}
+@media(max-width:520px){.sheet{padding:14px 10px}.med{grid-template-columns:22px 1fr 70px 22px}.meds{font-size:1rem}}
 @media print{
- @page{size:A5;margin:0}
- body{background:#fff;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .panel{display:none}
- .sheet{max-width:none;min-height:208mm;padding:9mm;font-size:12px}
+ body{background:#fff}
+ .tools,.del{display:none}
+ .sheet,body.a5 .sheet{margin:0;width:100%;max-width:none;min-height:270mm;padding:0}
+ body.a5 .sheet{min-height:192mm}
+ input{border:0}
+ input::placeholder{color:transparent}
 }
 </style>
+<style id="page">@page{size:A5;margin:7mm}</style>
 </head>
 <body>
-<section class="panel">
- <h1>مصمم الوصفة الطبية</h1>
- <div class="grid">
-  <label>المؤسسة الصحية / العيادة<input id="org"></label>
-  <label>العنوان والهاتف<input id="adr"></label>
-  <label>اسم الطبيب<input id="doc"></label>
-  <label>التخصص<input id="spec"></label>
-  <label>لقب المريض<input id="nom"></label>
-  <label>اسم المريض<input id="pre"></label>
-  <label>تاريخ الميلاد<input id="birth" type="date"></label>
-  <label>تاريخ الوصفة<input id="date" type="date"></label>
-  <label>رقم الوصفة<input id="num"></label>
- </div>
- <div id="meds"></div>
- <div class="bar">
-  <button class="alt" id="add">إضافة دواء</button>
-  <label>لون النموذج<input type="color" id="color" value="#0d5c63"></label>
-  <button class="alt" id="new">وصفة جديدة</button>
-  <button id="print">طباعة / حفظ PDF</button>
- </div>
-</section>
+<div class="tools">
+ <button onclick="addMed()">➕ إضافة دواء</button>
+ <button onclick="printSheet()">🖨️ طباعة / PDF</button>
+ <button onclick="newSheet()">🗒️ وصفة جديدة</button>
+ <select aria-label="حجم الورق" onchange="setSize(this.value)"><option value="A5">A5 (148×210 mm)</option><option value="A4">A4 (210×297 mm)</option></select>
+</div>
 
-<article class="sheet">
- <header><b><bdi id="vOrg"></bdi></b><span><bdi id="vAdr"></bdi></span></header>
- <h2>ORDONNANCE</h2>
+<main class="sheet" id="sheet">
+ <div class="head">
+  <input data-save="h1" value="REPUBLIQUE ALGERIENNE DEMOCRATIQUE ET POPULAIRE">
+  <input data-save="h2" value="MINISTERE DE LA SANTE">
+  <div class="two">
+   <input data-save="fr" placeholder="Etablissement de santé de ...">
+   <input data-save="ar" dir="rtl" placeholder="المؤسسة العمومية للصحة الجوارية ...">
+  </div>
+ </div>
+ <div style="margin-top:8px"><label><b>Médecin : Dr</b> <input data-save="doc" placeholder="Nom et prénom du médecin"></label></div>
+ <h1>ORDONNANCE</h1>
  <div class="info">
   <div>
-   Dr : <b><bdi id="vDoc"></bdi></b> <bdi id="vSpec"></bdi><br>
-   Nom : <bdi id="vNom"></bdi><br>
-   Prénom : <bdi id="vPre"></bdi><br>
-   Né(e) le : <span id="vBirth"></span> <span id="vAge"></span><br>
-   N° : <bdi id="vNum"></bdi> — Date : <span id="vDate"></span>
+   <label>Nom : <input id="nom"></label>
+   <label>Prénom : <input id="prenom"></label>
+   <label>Date de naissance : <input type="date" id="dob" onchange="age()"></label>
+   <label>Age : <input id="age"></label>
   </div>
-  <div id="qr"></div>
+  <div>
+   <label>Numéro : <input id="num"></label>
+   <label>Date : <input type="date" id="date" onchange="age();setNum()"></label>
+  </div>
  </div>
- <ol id="list"></ol>
- <div class="sign">Signature et cachet du médecin</div>
-</article>
+
+ <div class="meds" id="meds"></div>
+
+ <div class="sign">
+  <div></div>
+  <div style="text-align:right">Signature et cachet</div>
+ </div>
+ <footer>Page 1/1</footer>
+</main>
 
 <script>
 const $=id=>document.getElementById(id);
-const fr=v=>v?v.split('-').reverse().join('/'):'............';
-const dots='................';
 
 function addMed(){
  const d=document.createElement('div');
  d.className='med';
- d.innerHTML=`<input data-k="n" placeholder="اسم الدواء وعياره">
- <input data-k="f" placeholder="الشكل (أقراص، مرهم...)">
- <input data-k="p" placeholder="طريقة الاستعمال">
- <input data-k="q" placeholder="الكمية / المدة">
- <button class="alt" type="button">حذف الدواء</button>`;
- d.querySelector('button').onclick=()=>{d.remove();render()};
- $('meds').append(d);
+ d.innerHTML=`<b class="n"></b>
+  <input class="name" placeholder="Médicament, forme, dosage">
+  <input class="qty" placeholder="(01 bte)">
+  <button class="del" title="حذف">✕</button>
+  <input class="pos" placeholder="1 x 3 / j pendant ... jours">`;
+ d.querySelector('.del').onclick=()=>{d.remove();number()};
+ $('meds').appendChild(d);
+ number();
 }
-
-function render(){
- const map={org:'vOrg',adr:'vAdr',doc:'vDoc',spec:'vSpec',nom:'vNom',pre:'vPre',num:'vNum'};
- for(const k in map) $(map[k]).textContent=$(k).value||(k==='spec'||k==='adr'?'':dots);
- $('vBirth').textContent=fr($('birth').value);
- $('vDate').textContent=fr($('date').value);
- let age='';
- const b=$('birth').value, t=$('date').value;
- if(b&&t&&t>=b){
-  let a=t.slice(0,4)-b.slice(0,4);
-  if(t.slice(5)<b.slice(5)) a--;
-  age=`(${a} ans)`;
- }
- $('vAge').textContent=age;
-
- $('list').textContent='';
- let count=0;
- document.querySelectorAll('.med').forEach(m=>{
-  const v=k=>m.querySelector(`[data-k=${k}]`).value;
-  if(!v('n')) return;
-  count++;
-  const li=document.createElement('li');
-  li.innerHTML='<div class="top"><b><bdi></bdi></b><bdi></bdi></div><p><bdi></bdi> <bdi></bdi></p>';
-  const s=li.querySelectorAll('bdi');
-  s[0].textContent=v('n'); s[1].textContent=v('q'); s[2].textContent=v('f'); s[3].textContent=v('p');
-  $('list').append(li);
- });
-
- // بيانات الرمز: لا تتضمن اسم المريض
- const text=`Ordonnance N°: ${$('num').value}\nDate: ${fr($('date').value)}\nDr: ${$('doc').value}\n${$('org').value}\nMédicaments: ${count}`;
- try{
-  qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
-  const q=qrcode(0,'M'); q.addData(text); q.make();
-  $('qr').style.width='';
-  $('qr').innerHTML=q.createSvgTag({scalable:true,margin:0});
- }catch(e){ barcode($('num').value); }
+function number(){
+ document.querySelectorAll('.med .n').forEach((e,i)=>e.textContent=(i+1)+')');
 }
-
-// رمز شريطي Code 39 يعمل دون إنترنت (رقم الوصفة، أرقام فقط)
-function barcode(num){
- const P=['nnnwwnwnn','wnnwnnnnw','nnwwnnnnw','wnwwnnnnn','nnnwwnnnw','wnnwwnnnn','nnwwwnnnn','nnnwnnwnw','wnnwnnwnn','nnwwnnwnn'];
- const star='nwnnwnwnn', digits=num.replace(/[^0-9]/g,'');
- if(!digits){$('qr').textContent='';return}
- let x=10, bars='';
- for(const code of [star,...[...digits].map(d=>P[d]),star]){
-  [...code].forEach((c,i)=>{
-   const w=c==='w'?3:1;
-   if(i%2===0) bars+=`<rect x="${x}" width="${w}" height="50"/>`;
-   x+=w;
-  });
-  x+=1;
- }
- $('qr').style.width='180px';
- $('qr').innerHTML=`<svg viewBox="0 0 ${x+9} 50" preserveAspectRatio="none">${bars}</svg>`;
+function age(){
+ if(!$('dob').value||!$('date').value)return;
+ const b=new Date($('dob').value),t=new Date($('date').value);
+ let a=t.getFullYear()-b.getFullYear();
+ if(t.getMonth()<b.getMonth()||(t.getMonth()==b.getMonth()&&t.getDate()<b.getDate()))a--;
+ $('age').value=a>=0?a+' ans':'';
 }
-
-const now=new Date();
-$('date').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
-// الترقيم: يوم شهر سنة + ترتيب الوصفة في ذلك اليوم
-const key=()=>'rx-'+$('date').value;
-const lastUsed=()=>{try{return +localStorage.getItem(key())||0}catch(e){return 0}};
+function today(){
+ const d=new Date();
+ d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+ return d.toISOString().slice(0,10);
+}
+function newSheet(){
+ if($('nom').value&&!confirm('مسح بيانات المريض والأدوية؟'))return;
+ ['nom','prenom','dob','age','num'].forEach(i=>$(i).value='');
+ $('date').value=today();
+ $('meds').innerHTML='';
+ addMed();addMed();
+ setNum();
+}
+function setSize(v){
+ document.body.className=v=='A5'?'a5':'';
+ $('page').textContent=`@page{size:${v};margin:${v=='A5'?7:10}mm}`;
+}
+/* الرقم = يوم الشهر + الشهر + السنة + الترتيب اليومي، مثل 2312261 */
+const mem={};
+function last(d){
+ try{return +localStorage.getItem('ord_n_'+d)||mem[d]||0}catch(e){return mem[d]||0}
+}
 function setNum(){
- const [y,m,d]=$('date').value.split('-');
- $('num').value=y?d+m+y.slice(2)+(lastUsed()+1):'';
+ const d=$('date').value;
+ if(!d){$('num').value='';return}
+ const [y,m,j]=d.split('-');
+ $('num').value=j+m+y.slice(2)+(last(d)+1);
 }
-function saveNum(){
- const [y,m,d]=$('date').value.split('-');
- const prefix=y?d+m+y.slice(2):'', n=$('num').value;
- const seq=+n.slice(6);
- if(prefix&&n.startsWith(prefix)&&seq>lastUsed()){
-  try{localStorage.setItem(key(),seq)}catch(e){}
+/* يُحتسب الرقم مستعملا عند الطباعة فقط، وإعادة الطباعة لا تغيره */
+function printSheet(){
+ const d=$('date').value;
+ if(d){
+  const [y,m,j]=d.split('-'), pre=j+m+y.slice(2), v=$('num').value;
+  const n=v.startsWith(pre)?+v.slice(pre.length):0;
+  if(n>last(d)){mem[d]=n;try{localStorage.setItem('ord_n_'+d,n)}catch(e){}}
  }
+ print();
 }
-setNum();
-$('date').addEventListener('input',setNum);
-addMed(); addMed();
-document.addEventListener('input',render);
-$('add').onclick=addMed;
-$('color').oninput=e=>document.documentElement.style.setProperty('--c',e.target.value);
-$('print').onclick=()=>{saveNum();window.print()};
-window.addEventListener('beforeprint',saveNum);
-$('new').onclick=()=>{
- saveNum();
- ['nom','pre','birth'].forEach(i=>$(i).value='');
- $('meds').textContent='';
- addMed(); addMed(); setNum(); render();
-};
-render();
+/* تحفظ الترويسة واسم الطبيب فقط، لا تحفظ بيانات المرضى */
+document.querySelectorAll('[data-save]').forEach(i=>{
+ const k='ord_'+i.dataset.save;
+ try{const v=localStorage.getItem(k);if(v!==null)i.value=v}catch(e){}
+ i.oninput=()=>{try{localStorage.setItem(k,i.value)}catch(e){}};
+});
+setSize('A5');
+newSheet();
 </script>
 </body>
 </html>
